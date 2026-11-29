@@ -8,6 +8,7 @@
 
   <title>verde hut</title>
   <meta name="title" content="verde hut">
+  <meta name="description" content="Vegan all-you-can-eat buffet in Porto, lemonade included.">
 
   <link rel="shortcut icon" href="./favicon.png" type="image/png">
   <link rel="stylesheet" href="./assets/css/style.css">
@@ -23,15 +24,27 @@
     <p class="text">verde hut</p>
   </div>
 
-  <!-- 
-    - #HEADER
-  -->
+  <header class="header" data-header>
+    <a href="#top" class="logo">verde hut.</a>
 
-  <header class="header" data-header>verde hut.</header>
+    <nav class="navbar" aria-label="primary">
+      <a href="#menu" class="navbar-link">Menu</a>
+      <a href="#philosophy" class="navbar-link">Philosophy</a>
+      <a href="#reviews" class="navbar-link">Reviews</a>
+      <a href="#visit" class="navbar-link">Visit</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="tel:+351920585843" class="header-call">
+        <ion-icon name="call-outline" aria-hidden="true"></ion-icon>
+        <span>+351 920 585 843</span>
+      </a>
+      <a href="https://glovoapp.com/pt/pt/porto/stores/verde-hut-restaurante-vegano-opo" target="_blank" class="header-cta">Order on Glovo</a>
+    </div>
+  </header>
 
   <main>
     <article>
-      <!-- #HERO -->
       <section class="hero text-center" aria-label="home" id="home">
         <ul class="hero-slider" data-hero-slider>
           <li class="slider-item active" data-hero-slider-item>
@@ -77,23 +90,18 @@
               ★★★★★
             </p>
           </li>
-          <li class="slider-item" data-hero-slider-item>
-            <div class="slider-bg no-animation">
-              <video muted autoplay loop playsinline>
-                <source src="./assets/images/plate.mp4" type="video/mp4" />
-              </video>
-              <div class="slider-filter"></div>
-            </div>
-            <p class="label-2 section-subtitle slider-reveal">amazing & delicious</p>
-            <h1 class="display-1 hero-title slider-reveal">
-              All you can eat <br>
-              lemonade included <br /> 🍋
-            </h1>
-            <p class="body-2 hero-text slider-reveal">
-              <!-- Come with family & feel the joy of mouthwatering food -->
-            </p>
-          </li>
         </ul>
+
+        <div class="hero-actions">
+          <a href="https://glovoapp.com/pt/pt/porto/stores/verde-hut-restaurante-vegano-opo" target="_blank" class="btn">
+            <span class="text text-1">Order on Glovo</span>
+            <span class="text text-2" aria-hidden="true">Order on Glovo</span>
+          </a>
+          <a href="https://www.google.com/maps/place/VERDE+HUT+RESTAURANTE+VEGANO/@41.1517211,-8.6023936,17z/data=!3m1!4b1!4m6!3m5!1s0xd2465d1b167bf67:0x9c9fb2429b593ddc!8m2!3d41.1517171!4d-8.6049685!16s%2Fg%2F11vymcdslh" target="_blank" class="btn">
+            <span class="text text-1">Get directions</span>
+            <span class="text text-2" aria-hidden="true">Get directions</span>
+          </a>
+        </div>
 
         <button class="slider-btn prev" aria-label="slide to previous" data-prev-btn>
           <ion-icon name="chevron-back"></ion-icon>
@@ -104,75 +112,209 @@
         </button>
       </section>
 
-      <!-- #BUFFET -->
-      <section class="buffet-section">
-        <p>OUR MENU</p>
-        <h2>Healthy & <br/> Abundant</h2>
-        <div class="buffet-menu">
-          <img src ="./assets/images/menu/plate.png.avif" >
-          <img src ="./assets/images/menu/bread.png.avif" >
-          <img src ="./assets/images/menu/sushi.png.avif" >
-          <img src ="./assets/images/menu/puffs.png.avif" >
-          <img src ="./assets/images/menu/salad.png.avif" >
-          <img src ="./assets/images/menu/nugget.png.avif" >
-          <img src ="./assets/images/menu/kebab.png.avif" >
-          <img src ="./assets/images/menu/cake.png.avif" >
+      <section class="info-strip" aria-label="quick info">
+        <ul class="info-list">
+          <li class="info-item">
+            <ion-icon name="time-outline" aria-hidden="true"></ion-icon>
+            <div>
+              <p class="info-label">Opening hours</p>
+              <p class="info-value">Every day · 12–3:30 PM &amp; 7–10:30 PM</p>
+            </div>
+          </li>
+          <li class="info-item">
+            <ion-icon name="location-outline" aria-hidden="true"></ion-icon>
+            <div>
+              <p class="info-label">Find us</p>
+              <a class="info-value" href="https://www.google.com/maps/place/VERDE+HUT+RESTAURANTE+VEGANO/@41.1517211,-8.6023936,17z/data=!3m1!4b1!4m6!3m5!1s0xd2465d1b167bf67:0x9c9fb2429b593ddc!8m2!3d41.1517171!4d-8.6049685!16s%2Fg%2F11vymcdslh" target="_blank">Rua de Santa Catarina 632, Porto</a>
+            </div>
+          </li>
+          <li class="info-item">
+            <ion-icon name="restaurant-outline" aria-hidden="true"></ion-icon>
+            <div>
+              <p class="info-label">All you can eat</p>
+              <p class="info-value">Lemonade included</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="buffet-section" id="menu">
+        <p class="section-eyebrow">OUR MENU</p>
+        <h2 class="section-title">Healthy & <br/> Abundant</h2>
+        <ul class="buffet-menu">
+          <li class="dish">
+            <img src="./assets/images/menu/plate.png.avif" width="300" height="300" loading="lazy" alt="Plate piled with greens, roasted vegetables, chickpeas and dips">
+            <span class="dish-name">Buffet plate</span>
+          </li>
+          <li class="dish">
+            <img src="./assets/images/menu/bread.png.avif" width="300" height="300" loading="lazy" alt="Toasted bread around an orange dip, with crispy bites behind">
+            <span class="dish-name">Toasts & dips</span>
+          </li>
+          <li class="dish">
+            <img src="./assets/images/menu/sushi.png.avif" width="300" height="300" loading="lazy" alt="Vegetable sushi rolls around a bowl of soy sauce">
+            <span class="dish-name">Veggie sushi</span>
+          </li>
+          <li class="dish">
+            <img src="./assets/images/menu/puffs.png.avif" width="300" height="300" loading="lazy" alt="Golden puff pastries on a green platter">
+            <span class="dish-name">Puff pastries</span>
+          </li>
+          <li class="dish">
+            <img src="./assets/images/menu/salad.png.avif" width="300" height="300" loading="lazy" alt="Leafy green salad with red onion">
+            <span class="dish-name">Fresh salads</span>
+          </li>
+          <li class="dish">
+            <img src="./assets/images/menu/nugget.png.avif" width="300" height="300" loading="lazy" alt="Crispy vegetable fritters with sweet chili sauce">
+            <span class="dish-name">Crispy fritters</span>
+          </li>
+          <li class="dish">
+            <img src="./assets/images/menu/kebab.png.avif" width="300" height="300" loading="lazy" alt="Grilled vegetable skewers drizzled with pesto">
+            <span class="dish-name">Veggie skewers</span>
+          </li>
+          <li class="dish">
+            <img src="./assets/images/menu/cake.png.avif" width="300" height="300" loading="lazy" alt="Passion fruit cheesecake and chocolate tart next to a cappuccino">
+            <span class="dish-name">Desserts</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="cake-section" id="philosophy">
+        <div class="cake-text">
+          <p class="section-eyebrow">OUR PHILOSOPHY</p>
+          <h2 class="section-title">Care & Love</h2>
+          <p class="section-text">We are a team of passionate chefs who are dedicated to providing the best possible nutrition to our customers. We use the finest ingredients and the most innovative techniques to create an experience that is not only delicious but also beautiful and unique.</p>
+        </div>
+        <div class="cake-art" aria-hidden="true">
+          <img class="cake cheesecake2" src="./assets/images/cake/cheese-cake2.png.webp" alt="" data-speed="-0.8">
+          <img class="cake passionfruitcake2" src="./assets/images/cake/passionfruit-cake2.png.webp" alt="" data-speed="-1">
+          <img class="cake pineapple" src="./assets/images/cake/pineapple-rotate.png.webp" alt="" data-speed="-0.6">
         </div>
       </section>
 
-      <!-- #CAKE -->
-      <section class="cake-section">
-        <p>OUR PHILOSOPHY</p>
-        <h2>Care & Love</h2>
-        <h3>We are a team of passionate chefs who are dedicated to providing the best possible nutrition to our customers. We use the finest ingredients and the most innovative techniques to create an experience that is not only delicious but also beautiful and unique.</h3>
-        <img class="parallax-item cake cheesecake2" src="./assets/images/cake/cheese-cake2.png.webp"  data-speed="-0.8">
-        <!-- <img class="parallax-item cake chococreamcake" src="./assets/images/cake/chococream-cake.png"  data-speed="-1"> -->
-        <img class="parallax-item cake passionfruitcake2" src="./assets/images/cake/passionfruit-cake2.png.webp"  data-speed="-1">
-        <!-- <img class="parallax-item cake whippedcreamcake" src="./assets/images/cake/whippedcream-cake.png"  data-speed="0.2"> -->
-        <img class="pineapple cake" src="./assets/images/cake/pineapple-rotate.png.webp"  data-speed="-0.6">
-        <!-- <img class="parallax-item cake passionfruitcake1" src="./assets/images/cake/passionfruit-cake.png"  data-speed="-1"> -->
+      <section class="reviews-section" id="reviews">
+        <p class="section-eyebrow">KIND WORDS</p>
+        <h2 class="section-title">From Our Guests</h2>
+        <a class="review-summary" href="https://www.google.com/maps/place/VERDE+HUT+RESTAURANTE+VEGANO/@41.1517211,-8.6023936,17z/data=!3m1!4b1!4m6!3m5!1s0xd2465d1b167bf67:0x9c9fb2429b593ddc!8m2!3d41.1517171!4d-8.6049685!16s%2Fg%2F11vymcdslh" target="_blank">
+          <span class="review-summary-score">4.9 ★</span>
+          <span>over 1,200 Google reviews</span>
+        </a>
+        <ul class="review-list">
+          <li class="review-card">
+            <p class="review-stars" aria-label="5 out of 5 stars">★★★★★</p>
+            <blockquote class="review-text">"All the buffet items I had were terrific - actually some of the best vegetarian food I have ever had."</blockquote>
+            <p class="review-author">Peter Kapshuk · Google review</p>
+          </li>
+          <li class="review-card">
+            <p class="review-stars" aria-label="5 out of 5 stars">★★★★★</p>
+            <blockquote class="review-text">"This place was amazing! Their daily menu was super nice and really big portions! … Totally recommend this place. Great environment, kind people."</blockquote>
+            <p class="review-author">Julia Ghiselli · Google review</p>
+          </li>
+          <li class="review-card">
+            <p class="review-stars" aria-label="5 out of 5 stars">★★★★★</p>
+            <blockquote class="review-text">"This all-you-can-eat vegan buffet is a little paradise for vegans! It’s in a great location, within easy reach of the Old Town."</blockquote>
+            <p class="review-author">Stav Almagor · Google review</p>
+          </li>
+        </ul>
+        <div class="review-links">
+          <a href="https://www.happycow.net/reviews/verde-hut-porto-407244" target="_blank">
+            <ion-icon name="leaf-outline" aria-hidden="true"></ion-icon>
+            <span>Reviews on HappyCow</span>
+          </a>
+          <a href="https://www.google.com/maps/place/VERDE+HUT+RESTAURANTE+VEGANO/@41.1517211,-8.6023936,17z/data=!3m1!4b1!4m6!3m5!1s0xd2465d1b167bf67:0x9c9fb2429b593ddc!8m2!3d41.1517171!4d-8.6049685!16s%2Fg%2F11vymcdslh" target="_blank">
+            <ion-icon name="logo-google" aria-hidden="true"></ion-icon>
+            <span>Reviews on Google</span>
+          </a>
+        </div>
       </section>
 
-      <!-- #MAP -->
-       <section class="map-section">
-          <p>WHY WAIT?</p>
-          <h2>Come Visit!</h2>
-          <h3>Located in the heart of porto, we are just a short walk away from the city center. Come for a well deserved feast after a long day of exploring.</h3>
-          <a target="_blank" href="https://www.google.com/maps/place/VERDE+HUT+RESTAURANTE+VEGANO/@41.1517211,-8.6023936,17z/data=!3m1!4b1!4m6!3m5!1s0xd2465d1b167bf67:0x9c9fb2429b593ddc!8m2!3d41.1517171!4d-8.6049685!16s%2Fg%2F11vymcdslh?entry=ttu&g_ep=EgoyMDI1MDIxMi4wIKXMDSoJLDEwMjExNDU1SAFQAw%3D%3D" style="display: block; height: 400px;">
-            <div class="map-container"></div>
-            <p style="font-family: 'ubuntu-light'; margin-top: 8px;">Rua de Santos Pousada 653, 4000-488 Porto, Portugal</p>
-          </a>
-       </section>
+      <section class="map-section" id="visit">
+        <div class="visit-info">
+          <p class="section-eyebrow">WHY WAIT?</p>
+          <h2 class="section-title">Come Visit!</h2>
+          <p class="section-text">Located in the heart of porto, we are just a short walk away from the city center. Come for a well deserved feast after a long day of exploring.</p>
+          <dl class="visit-details">
+            <div class="visit-row">
+              <dt>Address</dt>
+              <dd>
+                <a href="https://www.google.com/maps/place/VERDE+HUT+RESTAURANTE+VEGANO/@41.1517211,-8.6023936,17z/data=!3m1!4b1!4m6!3m5!1s0xd2465d1b167bf67:0x9c9fb2429b593ddc!8m2!3d41.1517171!4d-8.6049685!16s%2Fg%2F11vymcdslh" target="_blank">Rua de Santa Catarina 632<br>4000-450 Porto, Portugal</a>
+              </dd>
+            </div>
+            <div class="visit-row">
+              <dt>Hours</dt>
+              <dd>Every day<br>12–3:30 PM · 7–10:30 PM</dd>
+            </div>
+            <div class="visit-row">
+              <dt>Phone</dt>
+              <dd><a href="tel:+351920585843">+351 920 585 843</a></dd>
+            </div>
+          </dl>
+          <div class="visit-actions">
+            <a href="https://www.google.com/maps/place/VERDE+HUT+RESTAURANTE+VEGANO/@41.1517211,-8.6023936,17z/data=!3m1!4b1!4m6!3m5!1s0xd2465d1b167bf67:0x9c9fb2429b593ddc!8m2!3d41.1517171!4d-8.6049685!16s%2Fg%2F11vymcdslh" target="_blank" class="btn btn-dark">
+              <span class="text text-1">Get directions</span>
+              <span class="text text-2" aria-hidden="true">Get directions</span>
+            </a>
+            <a href="https://glovoapp.com/pt/pt/porto/stores/verde-hut-restaurante-vegano-opo" target="_blank" class="btn btn-dark">
+              <span class="text text-1">Order on Glovo</span>
+              <span class="text text-2" aria-hidden="true">Order on Glovo</span>
+            </a>
+          </div>
+        </div>
+        <div class="map-frame">
+          <iframe src="https://maps.google.com/maps?q=Verde%20Hut%20Restaurante%20Vegano%2C%20Rua%20de%20Santa%20Catarina%20632%2C%20Porto&hl=en&z=16&output=embed" title="Map showing Verde Hut on Rua de Santa Catarina, Porto" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </section>
     </article>
   </main>
 
-  <!-- #FOOTER -->
   <footer class="footer">
-    <div class="social-links">
-      <a href="https://www.instagram.com/verde_hut/" target="_blank" aria-label="Visit our Instagram">
-        <ion-icon name="logo-instagram"></ion-icon>
-      </a>
-      
-      <a href="https://www.facebook.com/people/VERDE-HUT/61558192950475/?mibextid=LQQJ4d" target="_blank" aria-label="Visit our Facebook">
-        <ion-icon name="logo-facebook"></ion-icon>
-      </a>
-      
-      <a href="https://www.happycow.net/reviews/verde-hut-porto-407244" target="_blank" aria-label="Read our reviews on HappyCow">
-        <ion-icon name="leaf-outline"></ion-icon>
-      </a>
-      
-      <a href="https://glovoapp.com/pt/pt/porto/verde-hut-restaurante-vegano-opo/" target="_blank" aria-label="Order through Glovo">
-        <ion-icon name="bicycle-outline"></ion-icon>
-      </a>
-      
-      <a href="mailto:najam@gmail.com" aria-label="Send us an email">
-        <ion-icon name="mail-outline"></ion-icon>
-      </a>
-      
-      <a href="tel:+351920505245" aria-label="Call us">
-        <ion-icon name="call-outline"></ion-icon>
-      </a>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <p class="footer-logo">verde hut.</p>
+        <p class="footer-text">Vegan all-you-can-eat buffet in Porto.<br>Lemonade included.</p>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-title">Contact</p>
+        <address class="footer-text">Rua de Santa Catarina 632<br>4000-450 Porto, Portugal</address>
+        <a href="tel:+351920585843" class="footer-link">+351 920 585 843</a>
+        <a href="mailto:najam@gmail.com" class="footer-link">najam@gmail.com</a>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-title">Hours</p>
+        <p class="footer-text">Every day<br>12–3:30 PM<br>7–10:30 PM</p>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-title">Follow</p>
+        <div class="social-links">
+          <a href="https://www.instagram.com/verde_hut/" target="_blank" aria-label="Visit our Instagram">
+            <ion-icon name="logo-instagram"></ion-icon>
+          </a>
+
+          <a href="https://www.facebook.com/people/VERDE-HUT/61558192950475/?mibextid=LQQJ4d" target="_blank" aria-label="Visit our Facebook">
+            <ion-icon name="logo-facebook"></ion-icon>
+          </a>
+
+          <a href="https://www.happycow.net/reviews/verde-hut-porto-407244" target="_blank" aria-label="Read our reviews on HappyCow">
+            <ion-icon name="leaf-outline"></ion-icon>
+          </a>
+
+          <a href="https://glovoapp.com/pt/pt/porto/stores/verde-hut-restaurante-vegano-opo" target="_blank" aria-label="Order through Glovo">
+            <ion-icon name="bicycle-outline"></ion-icon>
+          </a>
+
+          <a href="mailto:najam@gmail.com" aria-label="Send us an email">
+            <ion-icon name="mail-outline"></ion-icon>
+          </a>
+
+          <a href="tel:+351920585843" aria-label="Call us">
+            <ion-icon name="call-outline"></ion-icon>
+          </a>
+        </div>
+      </div>
     </div>
+
+    <p class="copyright">© Verde Hut</p>
   </footer>
 
   <script src="./assets/js/script.js"></script>

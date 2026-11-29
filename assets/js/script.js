@@ -10,38 +10,17 @@ window.addEventListener("load", function () {
 
 
 /**
- * add event listener on multiple elements
+ * HEADER
  */
 
-const addEventOnElements = function (elements, eventType, callback) {
-  for (let i = 0, len = elements.length; i < len; i++) {
-    elements[i].addEventListener(eventType, callback);
-  }
-}
-
-/**
- * HEADER & BACK TOP BTN
- */
 const header = document.querySelector("[data-header]");
 
-let lastScrollPos = 0;
 
-// const hideHeader = function () {
-//   const isScrollBottom = lastScrollPos < window.scrollY;
-//   if (isScrollBottom) {
-//     header.classList.add("hide");
-//   } else {
-//     header.classList.remove("hide");
-//   }
-
-//   lastScrollPos = window.scrollY;
-// }
 
 /**
  * HERO SLIDER
  */
 
-const heroSlider = document.querySelector("[data-hero-slider]");
 const heroSliderItems = document.querySelectorAll("[data-hero-slider-item]");
 const heroSliderPrevBtn = document.querySelector("[data-prev-btn]");
 const heroSliderNextBtn = document.querySelector("[data-next-btn]");
@@ -65,8 +44,6 @@ const slideNext = function () {
   updateSliderPos();
 }
 
-// heroSliderNextBtn.addEventListener("click", slideNext);
-
 const slidePrev = function () {
   if (currentSlidePos <= 0) {
     currentSlidePos = heroSliderItems.length - 1;
@@ -77,7 +54,7 @@ const slidePrev = function () {
   updateSliderPos();
 }
 
-// heroSliderPrevBtn.addEventListener("click", slidePrev);
+
 
 /**
  * auto slide
@@ -91,36 +68,52 @@ const autoSlide = function () {
   }, 7000);
 }
 
-// addEventOnElements([heroSliderNextBtn, heroSliderPrevBtn], "mouseover", function () {
-//   clearInterval(autoSlideInterval);
-// });
+const restartAutoSlide = function () {
+  clearInterval(autoSlideInterval);
+  autoSlide();
+}
 
-// addEventOnElements([heroSliderNextBtn, heroSliderPrevBtn], "mouseout", autoSlide);
+heroSliderNextBtn.addEventListener("click", function () {
+  slideNext();
+  restartAutoSlide();
+});
+
+heroSliderPrevBtn.addEventListener("click", function () {
+  slidePrev();
+  restartAutoSlide();
+});
 
 window.addEventListener("load", autoSlide);
+
+
 
 /**
  * PARALLAX CAKES
  */
-const cakes = document.querySelectorAll('.cake');
 
-window.addEventListener('scroll', () => {
-  requestAnimationFrame(parallaxEffect);
-});
+const cakeSection = document.querySelector(".cake-section");
+const cakes = cakeSection.querySelectorAll(".cake");
 
 function parallaxEffect() {
-  const scrolled = window.scrollY;
-
-  if (scrolled >= 100) {
+  if (window.scrollY >= 100) {
     header.classList.add("light-mode");
-    // hideHeader();
   } else {
     header.classList.remove("light-mode");
   }
 
+  const sectionRect = cakeSection.getBoundingClientRect();
+  const distanceFromViewportCenter = sectionRect.top + sectionRect.height / 2 - window.innerHeight / 2;
+
   cakes.forEach((cake) => {
-    const speed = cake.dataset.speed || 0; // Default to 0 if not specified
-    const offset = scrolled * speed;
-    cake.style.transform = `translateY(${offset/10}px)`;
+    const speed = cake.dataset.speed || 0;
+    cake.style.transform = `translateY(${-distanceFromViewportCenter * speed / 10}px)`;
   });
 }
+
+window.addEventListener("scroll", () => {
+  requestAnimationFrame(parallaxEffect);
+});
+
+window.addEventListener("resize", parallaxEffect);
+
+parallaxEffect();
